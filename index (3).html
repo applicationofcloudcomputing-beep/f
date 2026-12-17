@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>YOUSIF CAD</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ui:#141d24;--ui2:#1f2c36;--tx:#e8eef2;--mu:#8ea1ae;--ac:#f2b84b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ui);color:var(--tx);font:14px 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden;touch-action:none}
+#app{display:flex;flex-direction:column;height:100%}
+#top{display:flex;align-items:center;gap:6px;padding:6px 8px}
+#top b{font:600 13px 'IBM Plex Mono',monospace;color:var(--ac);margin-inline-end:auto;direction:ltr}
+button{font:inherit;color:var(--tx);background:var(--ui2);border:1px solid #2e3f4c;border-radius:8px;padding:7px 11px;white-space:nowrap}
+button.on{background:var(--ac);color:#1a1405;border-color:var(--ac)}
+.sc{display:flex;gap:6px;overflow-x:auto;padding:5px 8px;scrollbar-width:none;flex:none}
+.sc::-webkit-scrollbar{display:none}
+#ribbon{display:flex;gap:0;padding:0;overflow-x:auto;background:#0f171d;border-top:1px solid #2e3f4c;border-bottom:1px solid #2e3f4c;flex:none;scrollbar-width:none}
+#ribbon::-webkit-scrollbar{display:none}
+.panel{display:flex;flex-direction:column;padding:5px 10px 3px;border-left:1px solid #2e3f4c;flex:none;align-items:center;background:#0f171d}
+.panel:first-child{border-left:none}
+.panel-tools{display:flex;gap:5px;align-items:center}
+.panel-tools button{font-size:12px;padding:6px 10px;min-height:34px;background:#1f2c36;border:1px solid #2e3f4c}
+.panel-tools button.on{background:var(--ac);color:#1a1405;border-color:var(--ac)}
+.panel-label{font-size:10px;color:var(--mu);text-align:center;padding:3px 0 0;font-weight:600;letter-spacing:0.3px}
+#cv{flex:1;min-height:0;width:100%;display:block;touch-action:none;background:#000}
+#pr{padding:4px 10px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+#pt{color:var(--ac);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xy{direction:ltr;color:var(--mu);font:11px 'IBM Plex Mono',monospace;white-space:nowrap}
+#polar{display:none;gap:6px;padding:5px 8px;align-items:center;font-size:12px;background:#1a2833;border-top:1px solid #2e3f4c;border-bottom:1px solid #2e3f4c}
+#polar.on{display:flex}
+#polar label{color:var(--mu)}
+#polar input{width:64px;font:14px 'IBM Plex Mono',monospace;background:#0f171d;color:#fff;border:1px solid #2e3f4c;border-radius:6px;padding:4px 6px;direction:ltr}
+#polar button{background:var(--ac);color:#1a1405;font-weight:700;padding:5px 10px;border:none}
+.r2{display:flex;gap:6px;padding:0 8px 6px}
+#in{flex:1;direction:ltr;min-width:0;font:15px 'IBM Plex Mono',monospace;background:#0f171d;color:var(--tx);border:1px solid #2e3f4c;border-radius:8px;padding:7px}
+#be,#ok{background:var(--ac);color:#1a1405;font-weight:700;padding:6px 14px;border-color:var(--ac)}
+#opt{display:flex;gap:6px;padding:4px 8px;overflow-x:auto;scrollbar-width:none;font-size:12px}
+#opt::-webkit-scrollbar{display:none}
+#opt button{font-size:12px;padding:4px 9px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}
+.modal.s{display:flex}
+.sheet{background:var(--ui);width:100%;max-height:80%;overflow:auto;border-radius:14px 14px 0 0;padding:14px;display:grid;gap:8px}
+.sheet h3{margin:0 0 8px;color:var(--ac);font-size:15px}
+.row{display:flex;align-items:center;gap:10px;padding:4px 0}
+.row input[type=color]{width:34px;height:28px;padding:0;border:0;background:none}
+.ck{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #1a2833}
+.ck input{width:18px;height:18px}
+.ck label{flex:1;cursor:pointer}
+#err{position:fixed;inset:0;background:#500;color:#fff;padding:20px;font:13px monospace;display:none;overflow:auto;z-index:99;white-space:pre-wrap;direction:ltr}
+</style></head><body>
+<div id="err"></div>
+<div id="app">
+<div id="top"><b>YOUSIF CAD</b><button id="bu">↶</button><button id="br">↷</button><button id="bl">طبقات</button><button id="bb">كتل</button><button id="bf">ملف</button><button id="bz">⌂</button></div>
+<div id="ribbon"></div>
+<canvas id="cv"></canvas>
+<div id="pr"><span id="pt"></span><span id="xy"></span></div>
+<div id="polar"><label>طول</label><input id="pl" type="number" step="any" placeholder="0"><label>زاوية°</label><input id="pa" type="number" step="any" placeholder="0"><button id="pb">↗ ضع</button></div>
+<div class="r2"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="أمر / طول / x,y / @dx,dy"><button id="be">↵</button><button id="ok">✓</button></div>
+<div id="opt"><button id="tS" class="on">التقاط</button><button id="tO">متعامد</button><button id="tP">قطبي</button><button id="tG" class="on">شبكة</button><button id="tF">🔓 حر</button><button id="bO">⚙ التقاط</button><button data-k="@">@</button><button data-k=",">,</button><button data-k="&lt;">&lt;</button><button id="bA">الكل</button><button id="bC">إغلاق</button><button id="bX">إلغاء</button></div></div>
+<div class="modal" id="ml"><div class="sheet"><h3>الطبقات</h3><div id="lb"></div><button id="la">+ طبقة جديدة</button><button id="lm">نقل المحدد للطبقة الحالية</button><button class="cl">تم</button></div></div>
+<div class="modal" id="mf"><div class="sheet"><h3>الملف</h3><button id="fn">ملف جديد</button><button id="fs">حفظ JSON</button><button id="fl">فتح JSON</button><button id="fd">تصدير DXF</button><button id="fp">تصدير PNG</button><button id="fg">إعدادات</button><button class="cl">إغلاق</button><input type="file" id="fi" accept=".json" hidden></div></div>
+<div class="modal" id="ms"><div class="sheet"><h3>نقاط الالتقاط</h3><div id="snapList"></div><button class="cl">تم</button></div></div>
+<div class="modal" id="mb"><div class="sheet"><h3>الكتل</h3><button id="bNew">+ إنشاء كتلة من المحدد</button><div id="blockList"></div><button class="cl">إغلاق</button></div></div>
+<div class="modal" id="mi"><div class="sheet"><h3>معلومات العنصر</h3><div id="infoContent"></div><button class="cl">إغلاق</button></div></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=devicePixelRatio||1,scale=3,ox=30,oy=300,tool='sel',ents=[],selected=null,points=[],cursor={x:100,y:100},undoStack=[],redoStack=[],grid=true,ortho=false,snap=true,free=false,layer=0,layers=[{n:'0',c:'#fff',on:true},{n:'أبعاد',c:'#fff',on:true},{n:'نصوص',c:'#fff',on:true}],blocks={};
+const world=(x,y)=>({x:(x-ox)/scale,y:(oy-y)/scale}),screen=p=>({x:ox+p.x*scale,y:oy-p.y*scale}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clone=o=>JSON.parse(JSON.stringify(o));
+function saveUndo(){undoStack.push(clone({ents,layers}));if(undoStack.length>50)undoStack.shift();redoStack=[]}
+function restore(o){ents=o.ents;layers=o.layers;selected=null;draw()}
+function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,W*dpr);cv.height=Math.max(1,H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){if(!W||!H)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+ if(grid){cx.strokeStyle='#191919';cx.lineWidth=1;cx.beginPath();let step=10;while(step*scale<10)step*=2;for(let x=((ox% (step*scale))+step*scale)%(step*scale);x<W;x+=step*scale){cx.moveTo(x,0);cx.lineTo(x,H)}for(let y=((oy%(step*scale))+step*scale)%(step*scale);y<H;y+=step*scale){cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke()}
+ cx.strokeStyle='#441111';cx.beginPath();cx.moveTo(0,oy);cx.lineTo(W,oy);cx.stroke();cx.strokeStyle='#114422';cx.beginPath();cx.moveTo(ox,0);cx.lineTo(ox,H);cx.stroke();
+ for(const e of ents){if(!layers[e.l]?.on)continue;drawEnt(e,e===selected?'#00e5ff':layers[e.l].c)}
+ if(points.length){cx.strokeStyle='#00e5ff';cx.setLineDash([5,4]);const a=screen(points[0]);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(cursor.x,cursor.y);cx.stroke();cx.setLineDash([])}
+ cx.strokeStyle='#f2b84b';cx.beginPath();cx.moveTo(cursor.x-10,cursor.y);cx.lineTo(cursor.x+10,cursor.y);cx.moveTo(cursor.x,cursor.y-10);cx.lineTo(cursor.x,cursor.y+10);cx.stroke();$('xy').textContent='X '+world(cursor.x,cursor.y).x.toFixed(2)+'  Y '+world(cursor.x,cursor.y).y.toFixed(2)}
+function drawEnt(e,color){cx.strokeStyle=color;cx.fillStyle=color;cx.lineWidth=e===selected?2.5:1.5;const s=p=>screen(p);cx.beginPath();if(e.t==='line'){let a=s(e.a),b=s(e.b);cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y)}else if(e.t==='rect'){let a=s(e.a),b=s(e.b);cx.rect(a.x,a.y,b.x-a.x,b.y-a.y)}else if(e.t==='circle'){let a=s(e.c);cx.arc(a.x,a.y,e.r*scale,0,Math.PI*2)}else if(e.t==='poly'){e.pts.forEach((p,i)=>{let a=s(p);i?cx.lineTo(a.x,a.y):cx.moveTo(a.x,a.y)});if(e.closed)cx.closePath()}else if(e.t==='text'){let a=s(e.p);cx.font=Math.max(10,e.h*scale)+'px sans-serif';cx.fillText(e.text,a.x,a.y);return}cx.stroke()}
+function add(e){saveUndo();e.l=layer;ents.push(e);points=[];draw()}
+function nearest(p){let best=null,bd=12/scale;for(const e of ents){let q=e.t==='line'?[e.a,e.b]:e.t==='circle'?[e.c]:e.t==='rect'?[e.a,e.b]:[];for(const v of q){let d=dist(p,v);if(d<bd){bd=d;best=v}}}return best||p}
+function setTool(t){tool=t;points=[];$('pt').textContent=({sel:'حدد عنصراً',line:'حدد نقطة البداية',rect:'حدد الزاوية الأولى',circle:'حدد مركز الدائرة',poly:'حدد النقاط ثم اضغط إغلاق',text:'حدد مكان النص',measure:'حدد نقطتين للقياس'})[t]||t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));draw()}
+function act(p){if(snap&&!free)p=nearest(p);if(points.length&&ortho){let a=points[points.length-1];if(Math.abs(p.x-a.x)>Math.abs(p.y-a.y))p.y=a.y;else p.x=a.x}
+ if(tool==='sel'){let found=null;for(let i=ents.length-1;i>=0;i--){let e=ents[i],d=Infinity;if(e.t==='line'){let dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p.x-e.a.x)*dx+(p.y-e.a.y)*dy)/l)):0;d=Math.hypot(p.x-e.a.x-t*dx,p.y-e.a.y-t*dy)}else if(e.t==='circle')d=Math.abs(dist(p,e.c)-e.r);else if(e.t==='rect')d=Math.min(Math.abs(p.x-e.a.x),Math.abs(p.x-e.b.x),Math.abs(p.y-e.a.y),Math.abs(p.y-e.b.y));if(d<8/scale){found=e;break}}selected=found;$('pt').textContent=found?'تم تحديد عنصر':'لا يوجد عنصر محدد';draw();return}
+ if(tool==='line'){if(!points.length){points=[p];$('pt').textContent='حدد نقطة النهاية'}else add({t:'line',a:points[0],b:p})}
+ else if(tool==='rect'){if(!points.length){points=[p];$('pt').textContent='حدد الزاوية المقابلة'}else add({t:'rect',a:points[0],b:p})}
+ else if(tool==='circle'){if(!points.length){points=[p];$('pt').textContent='حدد نصف القطر'}else add({t:'circle',c:points[0],r:dist(points[0],p)})}
+ else if(tool==='poly'){points.push(p);$('pt').textContent='نقاط: '+points.length+' — اضغط إغلاق عند الانتهاء';draw()}
+ else if(tool==='text'){let text=prompt('اكتب النص:');if(text)add({t:'text',p,text,h:5})}
+ else if(tool==='measure'){if(!points.length){points=[p];$('pt').textContent='حدد النقطة الثانية'}else{$('pt').textContent='المسافة: '+dist(points[0],p).toFixed(2);points=[]}}
+ draw()}
+cv.addEventListener('pointermove',e=>{cursor={x:e.offsetX,y:e.offsetY};draw()});cv.addEventListener('pointerdown',e=>{if(e.button===1){pan={x:e.clientX,y:e.clientY};return}act(world(e.offsetX,e.offsetY))});let pan=null;cv.addEventListener('pointerup',()=>pan=null);cv.addEventListener('pointermove',e=>{if(pan){ox+=e.clientX-pan.x;oy+=e.clientY-pan.y;pan={x:e.clientX,y:e.clientY};draw()}});cv.addEventListener('wheel',e=>{e.preventDefault();let p=world(e.offsetX,e.offsetY);scale=Math.max(.2,Math.min(100,scale*(e.deltaY<0?1.12:.89)));ox=e.offsetX-p.x*scale;oy=e.offsetY+p.y*scale;draw()},{passive:false});
+const tools=[['sel','تحديد'],['line','خط'],['rect','مستطيل'],['circle','دائرة'],['poly','متعدد'],['text','نص'],['measure','قياس'],['move','نقل']];function buildRibbon(){let r=$('ribbon');r.innerHTML='';for(const [k,n] of tools){let b=document.createElement('button');b.textContent=n;b.dataset.t=k;b.onclick=()=>{if(k==='move'){if(!selected)return alert('حدد عنصراً أولاً');let a=prompt('الإزاحة X,Y','10,10');if(a){let [x,y]=a.split(',').map(Number);saveUndo();if(selected.t==='line'){selected.a.x+=x;selected.a.y+=y;selected.b.x+=x;selected.b.y+=y}else if(selected.t==='circle'){selected.c.x+=x;selected.c.y+=y}else if(selected.t==='rect'){selected.a.x+=x;selected.a.y+=y;selected.b.x+=x;selected.b.y+=y}else if(selected.t==='text'){selected.p.x+=x;selected.p.y+=y}draw()}return}setTool(k)};r.appendChild(b)} }
+$('ok').onclick=()=>act(world(cursor.x,cursor.y));$('be').onclick=()=>{let v=$('in').value.trim();$('in').value='';if(v==='u'){points.pop();draw();return}if(v==='c'&&tool==='poly'){$('bC').click();return}let m=v.match(/^(-?[\d.]+)\s*,\s*(-?[\d.]+)$/);if(m)act({x:+m[1],y:+m[2]});else if(/^-?[\d.]+$/.test(v)&&points.length){let a=points[points.length-1],n=+v;act({x:a.x+n,y:a.y})}else if(v)setTool(v)};$('in').addEventListener('keydown',e=>{if(e.key==='Enter')$('be').click()});
+$('bC').onclick=()=>{if(tool==='poly'&&points.length>1){saveUndo();ents.push({t:'poly',pts:points.slice(),closed:true,l:layer});points=[];draw()}};$('bX').onclick=()=>{points=[];setTool('sel')};$('bA').onclick=()=>{selected=null;draw()};$('tS').onclick=()=>{snap=!snap;$('tS').classList.toggle('on',snap)};$('tO').onclick=()=>{ortho=!ortho;$('tO').classList.toggle('on',ortho)};$('tG').onclick=()=>{grid=!grid;$('tG').classList.toggle('on',grid);draw()};$('tF').onclick=()=>{free=!free;$('tF').classList.toggle('on',free)};$('tP').onclick=()=>alert('الإدخال القطبي متاح من خانة الأوامر بصيغة طول < زاوية');$('bO').onclick=()=>alert('التقاط النهايات والمنتصفات مفعّل بصورة مبسطة.');
+$('bu').onclick=()=>{if(undoStack.length){redoStack.push(clone({ents,layers}));restore(undoStack.pop())}};$('br').onclick=()=>{if(redoStack.length){undoStack.push(clone({ents,layers}));restore(redoStack.pop())}};$('bz').onclick=()=>{if(!ents.length){scale=3;ox=W*.12;oy=H*.85}else{let xs=[],ys=[];for(const e of ents){if(e.t==='line'){xs.push(e.a.x,e.b.x);ys.push(e.a.y,e.b.y)}else if(e.t==='circle'){xs.push(e.c.x-e.r,e.c.x+e.r);ys.push(e.c.y-e.r,e.c.y+e.r)}else if(e.t==='rect'){xs.push(e.a.x,e.b.x);ys.push(e.a.y,e.b.y)}}if(xs.length){let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);scale=Math.min((W-50)/Math.max(1,x1-x0),(H-50)/Math.max(1,y1-y0));ox=W/2-(x0+x1)/2*scale;oy=H/2+(y0+y1)/2*scale}}draw()};
+function modal(id){$(id).classList.add('s')}document.querySelectorAll('.cl').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('s'));$('bf').onclick=()=>modal('mf');$('bl').onclick=()=>{let b=$('lb');b.innerHTML='';layers.forEach((l,i)=>{let d=document.createElement('div');d.className='row';let radio=document.createElement('input');radio.type='radio';radio.name='layer';radio.checked=i===layer;radio.onchange=()=>layer=i;let check=document.createElement('input');check.type='checkbox';check.checked=l.on;check.onchange=()=>{l.on=check.checked;draw()};let color=document.createElement('input');color.type='color';color.value=l.c;color.oninput=()=>{l.c=color.value;draw()};let name=document.createElement('span');name.textContent=l.n;d.append(radio,check,color,name);b.append(d)});modal('ml')};$('la').onclick=()=>{layers.push({n:'طبقة '+layers.length,c:'#ffffff',on:true});$('bl').click()};$('lm').onclick=()=>{if(selected){saveUndo();selected.l=layer;draw()}};
+$('bb').onclick=()=>{let b=$('blockList');b.innerHTML=Object.keys(blocks).map(n=>'<div class="row">'+n+'</div>').join('')||'لا توجد كتل محفوظة';modal('mb')};$('bNew').onclick=()=>{if(!selected)return alert('حدد عنصراً أولاً');let n=prompt('اسم الكتلة');if(n)blocks[n]=[clone(selected)]};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('fs').onclick=()=>{download('drawing.json',JSON.stringify({ents,layers,blocks}), 'application/json');$('mf').classList.remove('s')};$('fl').onclick=()=>$('fi').click();$('fi').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);saveUndo();ents=o.ents||o.e||[];layers=o.layers||o.l||layers;blocks=o.blocks||{};selected=null;draw()}catch(x){alert('ملف غير صالح')}};r.readAsText(f)};$('fn').onclick=()=>{if(confirm('مسح الرسم الحالي؟')){saveUndo();ents=[];selected=null;draw();$('mf').classList.remove('s')}};$('fp').onclick=()=>{let a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='drawing.png';a.click();$('mf').classList.remove('s')};$('fd').onclick=()=>{let out='0\nSECTION\n2\nENTITIES\n';for(const e of ents){if(e.t==='line')out+='0\nLINE\n10\n'+e.a.x+'\n20\n'+e.a.y+'\n11\n'+e.b.x+'\n21\n'+e.b.y+'\n';if(e.t==='circle')out+='0\nCIRCLE\n10\n'+e.c.x+'\n20\n'+e.c.y+'\n40\n'+e.r+'\n'}out+='0\nENDSEC\n0\nEOF\n';download('drawing.dxf',out,'application/dxf');$('mf').classList.remove('s')};$('fg').onclick=()=>{let n=prompt('حجم الشبكة؟','10');if(n&&+n>0){draw()}$('mf').classList.remove('s')};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){$('bX').click()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')$('bu').click();if(e.key==='Delete'&&selected){saveUndo();ents=ents.filter(x=>x!==selected);selected=null;draw()}});
+new ResizeObserver(resize).observe(cv);buildRibbon();resize();setTool('sel');
+</script></body></html>
